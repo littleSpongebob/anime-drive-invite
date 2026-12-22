@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1425">
+<title>动漫驱动 · 应用尝鲜</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#f6f8ff; font:1.05rem/1.72 system-ui,sans-serif; background:#0e1425 }
+main { display:grid; align-content:center; justify-items:start; max-width:35rem; min-height:100svh; margin:auto; padding:2rem }
+svg { margin-bottom:1.75rem }
+small { font-size:.95rem; color:#99e4d5; letter-spacing:.08em }
+h1 { font-size:clamp(2rem,7vw,2.75rem); line-height:1.25; margin:.45em 0 .35em; letter-spacing:-.035em; text-wrap:balance }
+p { color:#bdc7da; margin:.4rem 0 1.5rem }
+a { text-decoration:none; color:#0a222a; background:#97edda; padding:.7rem 1.6rem; font-weight:600; border-radius:2rem }
+a:focus-visible { outline:3px solid white; outline-offset:4px }
+aside { border-top:1px solid #30394c; padding-top:1.3rem; margin-top:2.4rem; width:100%; color:#97a6bf; font-size:.95rem }
+</style>
+<main>
+  <svg width="94" height="74" viewBox="0 0 94 74" fill="none" aria-hidden="true" stroke-width="3" stroke-linecap="round">
+    <g transform="rotate(22 26 42)" stroke="#92e7d5">
+      <rect x="10" y="14" width="32" height="54" rx="8"/><path d="M22 61h8M19 35v3m14-3v3m-12 6q5 5 10 0"/>
+    </g>
+    <g transform="rotate(-22 68 42)" stroke="#bbc6ff">
+      <rect x="52" y="14" width="32" height="54" rx="8"/><path d="M64 61h8M61 35v3m10-1 5-2m-13 9q5 5 10 0"/>
+    </g>
+    <path stroke="#ffbf80" d="M47 2v6m-11-3 3 4m19-4-3 4"/>
+  </svg>
+  <small>动漫驱动 · 华为应用尝鲜</small>
+  <h1 id="status" aria-live="polite">正在查询测试版本…</h1>
+  <p id="detail">安装和加入测试都在华为应用市场完成。</p>
+  <a hidden id="join" rel="noreferrer">前往华为应用市场</a>
+  <aside>安装后，两台手机都打开动漫驱动，开启 WLAN 和蓝牙。由一方在右上角点「碰一碰」，手机顶部轻碰后上滑邀请合拍。</aside>
+</main>
+<script>
+const statusText=document.getElementById('status');
+const detail=document.getElementById('detail');
+const join=document.getElementById('join');
+function closed(){
+  join.hidden=true;
+  join.removeAttribute('href');
+  statusText.textContent='暂无可邀请的合拍版本';
+  detail.textContent='新一轮测试开放后，可以在这里领取邀请。';
+}
+async function refresh(){
+  const response=await fetch('./invitation.json',{cache:'no-store',credentials:'omit',redirect:'error'});
+  if(!response.ok)throw Error();
+  const data=await response.json();
+  if(data.schema!==1||data.bundle!=='com.zhike.repose.anime')throw Error();
+  const item=data.invitation;
+  if(item===null||item.expiresAt<=Date.now())return closed();
+  const v=item.versionCode;
+  if(!Number.isSafeInteger(v)||v<1012059||!Number.isSafeInteger(item.expiresAt)||
+      !/^https:\/\/appgallery\.huawei\.com\/(?:link\/invite-test-wap|app\/test)\?taskId=[A-Za-z0-9_-]{1,128}&invitationCode=[A-Za-z0-9_-]{1,64}$/.test(item.link))throw Error();
+  statusText.textContent='加入 '+[Math.floor(v/1000000),Math.floor(v/1000)%1000,v%1000].join('.')+' 测试';
+  detail.textContent='邀请有效期至 '+new Date(item.expiresAt).toLocaleString('zh-CN')+'。剩余名额及设备要求以华为应用市场显示为准。';
+  join.href=item.link;
+  join.hidden=false;
+  join.onclick=e=>{if(Date.now()>=item.expiresAt){e.preventDefault();closed();}};
+}
+refresh().catch(()=>{
+  statusText.textContent='暂时无法查询';
+  detail.textContent='请检查网络连接，稍后刷新页面。';
+});
+</script>
+</html>
