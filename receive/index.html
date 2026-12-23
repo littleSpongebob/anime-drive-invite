@@ -10,7 +10,7 @@
 <style>
 * { box-sizing:border-box }
 body { margin:0; color:#f6f8ff; font:1.05rem/1.72 system-ui,sans-serif; background:#0e1425 }
-main { display:grid; align-content:center; justify-items:start; max-width:35rem; min-height:100svh; margin:auto; padding:2rem }
+main { display:grid; align-content:center; justify-items:start; max-width:35rem; min-height:100svh; margin:auto; padding:clamp(1.25rem,5vw,2rem) }
 svg { margin-bottom:1.75rem }
 small { font-size:.95rem; color:#99e4d5; letter-spacing:.08em }
 h1 { font-size:clamp(2rem,7vw,2.75rem); line-height:1.25; margin:.45em 0 .35em; letter-spacing:-.035em; text-wrap:balance }
@@ -19,6 +19,16 @@ a { text-decoration:none; color:#0a222a; background:#97edda; padding:.7rem 1.6re
 [hidden] { display:none }
 nav { display:flex; flex-wrap:wrap; gap:.8rem }
 #open { border:1px solid #82b6bc; color:#b9eae6; background:none }
+#quota { width:100%; margin:.75rem 0 1rem; padding:1rem 1.2rem; background:#172337; border:1px solid #293950; border-radius:1.1rem }
+.quota-line { display:flex; align-items:baseline; justify-content:space-between; gap:.45rem; flex-wrap:wrap }
+#remaining { font-size:1.95rem; line-height:1.2; color:#97edda; margin:0 .22rem; font-variant-numeric:tabular-nums }
+#total, #updated { font-size:.89rem; color:#bdc7da }
+meter { display:block; appearance:none; border:0; background:#32435c; height:.44rem; border-radius:1rem; margin:.85rem 0 .65rem; width:100%; overflow:hidden }
+meter::-webkit-meter-bar { background:#32435c; border:0; height:100% }
+meter::-webkit-meter-optimum-value { background:#85e5d1; border-radius:1rem }
+meter::-moz-meter-bar { background:#85e5d1; border-radius:1rem }
+#updated { display:block; margin-top:.35rem }
+@media(max-width:420px) { nav { width:100% } a { width:100%; text-align:center } }
 a:focus-visible { outline:3px solid white; outline-offset:4px }
 aside { border-top:1px solid #30394c; padding-top:1.3rem; margin-top:2.4rem; width:100%; color:#97a6bf; font-size:.95rem }
 </style>
@@ -34,12 +44,17 @@ aside { border-top:1px solid #30394c; padding-top:1.3rem; margin-top:2.4rem; wid
   </svg>
   <small>动漫驱动 · 接收形象</small>
   <h1 id="status" aria-live="polite">正在准备接收形象…</h1>
+  <section id="quota" aria-live="polite" hidden>
+    <div class="quota-line"><span>剩余 <strong id="remaining"></strong> 个名额</span><span id="total"></span></div>
+    <meter hidden id="places" min="0" aria-label="剩余邀请名额"></meter>
+    <span id="updated"></span>
+  </section>
   <p id="detail">正在查询可安装的华为应用尝鲜版本。</p>
   <nav>
     <a hidden id="join" rel="noreferrer">前往华为应用市场</a>
     <a hidden id="open" rel="noreferrer">已安装，打开动漫驱动</a>
   </nav>
-  <aside>双方开启 WLAN 和华为分享。发送方点「碰一碰发送」，两机顶部轻碰后上滑。接收方确认后，形象自动存到「形象 → 已接收」。传完后自动断开临时直连。首次安装后，请重新碰一次。</aside>
+  <aside>安装后想接收形象？两台手机开启 WLAN 和华为分享。发送方点「碰一碰发送」，手机顶部轻碰后上滑。接收方确认后，可在「形象 → 已接收」找到它。</aside>
 </main>
-<script src="../invite.js"></script>
+<script src="../invite.js?v=2"></script>
 </html>

@@ -1,0 +1,34 @@
+name: 动漫驱动邀请同步
+description: 从华为读取可用邀请及剩余名额，更新本仓库的公开目录
+inputs:
+  app-id:
+    description: 华为应用 ID
+    required: true
+  group-id:
+    description: 允许对外邀请的测试群组 ID
+    required: true
+  client-id:
+    description: 华为 Connect API 客户端 ID
+    required: true
+  client-secret:
+    description: 华为 Connect API 客户端密钥
+    required: true
+outputs:
+  changed:
+    description: 目录内容是否发生变化
+    value: ${{ steps.prepare.outputs.changed }}
+runs:
+  using: composite
+  steps:
+    - id: prepare
+      shell: bash
+      env:
+        AGC_APP_ID: ${{ inputs.app-id }}
+        AGC_GROUP_ID: ${{ inputs.group-id }}
+        AGC_CLIENT_ID: ${{ inputs.client-id }}
+        AGC_CLIENT_SECRET: ${{ inputs.client-secret }}
+      run: python3 -B "$GITHUB_ACTION_PATH/invitation.py" prepare
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -B "$GITHUB_ACTION_PATH/invitation.py" publish
