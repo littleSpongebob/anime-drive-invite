@@ -6,23 +6,10 @@ const join=document.getElementById('join');
 const openApp=document.getElementById('open');
 let redirect=true;
 if(receive){
-  // 临时凭据只保存在内存里。先从历史记录移除，再读取无参数的公开目录。
-  const token=location.hash.slice(1);
   history.replaceState(null,'',location.pathname);
-  const match=/^v1\/([0-9]{13})\/([1-9][0-9]{0,7})\/([1-9][0-9]{4})\/([0-9a-f]{140})$/.exec(token);
-  if(match && Number(match[2])<=33554432 && Number(match[3])>=49152 && Number(match[3])<=65535){
-    const remaining=Number(match[1])+90000-Date.now();
-    if(remaining>0 && remaining<=120000){
-      openApp.hidden=false;
-      openApp.onclick=event=>{
-        event.preventDefault();
-        redirect=false;
-        if(Date.now()-Number(match[1])<90000) location.href='zhikeanimedrive://receive/'+token;
-        else closed();
-      };
-      setTimeout(()=>{openApp.hidden=true;openApp.onclick=null;},remaining);
-    }
-  }
+  openApp.href='zhikeanimedrive://receive/ready';
+  openApp.hidden=false;
+  openApp.onclick=()=>{redirect=false;};
 }
 function closed(){
   join.hidden=true;
@@ -52,7 +39,7 @@ async function refresh(){
     if(!redirect || document.hidden)return;
     if(Date.now()>=item.expiresAt)return closed();
     location.replace(item.link);
-  },openApp.hidden?0:1800);
+  },1800);
 }
 refresh().catch(()=>{
   title.textContent='暂时无法查询测试版本';
