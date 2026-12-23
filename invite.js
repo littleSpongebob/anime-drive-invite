@@ -24,7 +24,7 @@ async function refresh(){
   const data=await response.json();
   if(data.schema!==1 || data.bundle!=='com.zhike.repose.anime') throw Error();
   const item=data.invitation;
-  if(item===null || item.expiresAt<=Date.now() || item.versionCode<1012063)return closed();
+  if(item===null || item.expiresAt<=Date.now() || item.versionCode<1012064)return closed();
   const v=item.versionCode;
   if(!Number.isSafeInteger(v) || v>2147483647 || !Number.isSafeInteger(item.expiresAt) ||
       typeof item.link!=='string' || !/^https:\/\/appgallery\.huawei\.com\/(?:link\/invite-test-wap|app\/test)\?taskId=[A-Za-z0-9_-]{1,128}&invitationCode=[A-Za-z0-9_-]{1,64}$/.test(item.link))throw Error();
