@@ -1,0 +1,28 @@
+name: 同步华为测试邀请
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+
+concurrency: invite-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: invite-sync
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/invitation
+        with:
+          app-id: ${{ secrets.AGC_APP_ID }}
+          group-id: ${{ secrets.AGC_GROUP_ID }}
+          client-id: ${{ secrets.AGC_CLIENT_ID }}
+          client-secret: ${{ secrets.AGC_CLIENT_SECRET }}
