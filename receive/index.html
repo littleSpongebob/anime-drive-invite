@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1425">
+<title>动漫驱动 · 接收形象</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#f6f8ff; font:1.05rem/1.72 system-ui,sans-serif; background:#0e1425 }
+main { display:grid; align-content:center; justify-items:start; max-width:35rem; min-height:100svh; margin:auto; padding:2rem }
+svg { margin-bottom:1.75rem }
+small { font-size:.95rem; color:#99e4d5; letter-spacing:.08em }
+h1 { font-size:clamp(2rem,7vw,2.75rem); line-height:1.25; margin:.45em 0 .35em; letter-spacing:-.035em; text-wrap:balance }
+p { color:#bdc7da; margin:.4rem 0 1.5rem }
+a { text-decoration:none; color:#0a222a; background:#97edda; padding:.7rem 1.6rem; font-weight:600; border-radius:2rem }
+[hidden] { display:none }
+nav { display:flex; flex-wrap:wrap; gap:.8rem }
+#open { border:1px solid #82b6bc; color:#b9eae6; background:none }
+a:focus-visible { outline:3px solid white; outline-offset:4px }
+aside { border-top:1px solid #30394c; padding-top:1.3rem; margin-top:2.4rem; width:100%; color:#97a6bf; font-size:.95rem }
+</style>
+<main id="receive">
+  <svg width="94" height="74" viewBox="0 0 94 74" fill="none" aria-hidden="true" stroke-width="3" stroke-linecap="round">
+    <g transform="rotate(22 26 42)" stroke="#92e7d5">
+      <rect x="10" y="14" width="32" height="54" rx="8"/><path d="M22 61h8M19 35v3m14-3v3m-12 6q5 5 10 0"/>
+    </g>
+    <g transform="rotate(-22 68 42)" stroke="#bbc6ff">
+      <rect x="52" y="14" width="32" height="54" rx="8"/><path d="M64 61h8M61 35v3m10-1 5-2m-13 9q5 5 10 0"/>
+    </g>
+    <path stroke="#ffbf80" d="M47 2v6m-11-3 3 4m19-4-3 4"/>
+  </svg>
+  <small>动漫驱动 · 接收形象</small>
+  <h1 id="status" aria-live="polite">正在准备接收形象…</h1>
+  <p id="detail">正在查询可安装的华为应用尝鲜版本。</p>
+  <nav>
+    <a hidden id="join" rel="noreferrer">前往华为应用市场</a>
+    <a hidden id="open" rel="noreferrer">已安装，打开动漫驱动</a>
+  </nav>
+  <aside>双方开启 WLAN 和华为分享。发送方在动漫驱动右上角点「碰一碰发送」，两机顶部轻碰后上滑。接收方确认后，可在「形象 → 已接收」找到形象。</aside>
+</main>
+<script src="../invite.js"></script>
+</html>
